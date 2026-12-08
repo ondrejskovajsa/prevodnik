@@ -5,31 +5,110 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Převodník souborů zdarma – HEIC na JPG, PDF na JPG, MP4 na MP3</title>
   <meta name="description" content="Převeďte fotky z iPhonu (HEIC) na JPG, PDF na obrázky, obrázky do PDF, video na MP3, WebP na JPG, PNG na ICO nebo CSV na JSON. Zdarma, bez registrace a přímo v prohlížeči – soubory se nikam neodesílají.">
-  <meta name="theme-color" content="#0b0b0c">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="Ondřej Skovajsa">
   <link rel="canonical" href="https://prevodnik.ondrejskovajsa.cz/">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://prevodnik.ondrejskovajsa.cz/">
-  <meta property="og:title" content="Převodník souborů">
-  <meta property="og:description" content="HEIC na JPG, PDF na JPG, JPG do PDF, MP4 na MP3 a další. Přímo v prohlížeči, soubory se nikam neodesílají.">
   <meta property="og:locale" content="cs_CZ">
+  <meta property="og:site_name" content="Ondřej Skovajsa">
+  <meta property="og:url" content="https://prevodnik.ondrejskovajsa.cz/">
+  <meta property="og:title" content="Převodník souborů zdarma – HEIC na JPG, PDF na JPG, MP4 na MP3">
+  <meta property="og:description" content="HEIC na JPG, PDF na JPG, JPG do PDF, MP4 na MP3 a další. Zdarma, bez registrace, soubory se nikam neodesílají.">
+  <meta property="og:image" content="https://prevodnik.ondrejskovajsa.cz/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b0b0c">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Převodník souborů",
-    "url": "https://prevodnik.ondrejskovajsa.cz/",
-    "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "Web",
-    "inLanguage": "cs",
-    "description": "Převod souborů přímo v prohlížeči: HEIC na JPG, PDF na JPG, obrázky do PDF, video a zvuk na MP3, PNG na ICO, CSV na JSON.",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CZK" },
-    "author": { "@type": "Person", "name": "Ondřej Skovajsa", "url": "https://ondrejskovajsa.cz/" }
-  }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://prevodnik.ondrejskovajsa.cz/#app",
+      "name": "Převodník souborů zdarma",
+      "url": "https://prevodnik.ondrejskovajsa.cz/",
+      "description": "Převeďte fotky z iPhonu (HEIC) na JPG, PDF na obrázky, obrázky do PDF, video na MP3, WebP na JPG, PNG na ICO nebo CSV na JSON. Zdarma, bez registrace a přímo v prohlížeči – soubory se nikam neodesílají.",
+      "inLanguage": "cs",
+      "image": "https://prevodnik.ondrejskovajsa.cz/og.png",
+      "author": {
+        "@type": "Person",
+        "@id": "https://ondrejskovajsa.cz/#ja",
+        "name": "Ondřej Skovajsa",
+        "url": "https://ondrejskovajsa.cz/"
+      },
+      "isAccessibleForFree": true,
+      "featureList": [
+        "HEIC na JPG",
+        "PDF na JPG a PNG",
+        "Obrázky do PDF",
+        "Video a zvuk na MP3 nebo WAV",
+        "PNG na ICO",
+        "CSV na JSON a JSON na CSV"
+      ],
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web, Windows, macOS, Android, iOS",
+      "browserRequirements": "Moderní prohlížeč (Chrome, Edge, Firefox, Safari)",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CZK"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://prevodnik.ondrejskovajsa.cz/#faq",
+      "inLanguage": "cs",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Jak převést HEIC na JPG?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Klikněte na „HEIC → JPG“, vyberte fotky z iPhonu (nebo je přetáhněte do okna) a stáhněte hotové JPG. Funguje to i pro víc fotek najednou."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Jak převést PDF na JPG?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vyberte PDF a formát JPG nebo PNG. Každá stránka se uloží jako samostatný obrázek."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Jak spojit obrázky do jednoho PDF?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vyberte více obrázků, zvolte PDF a zapněte spojení do jednoho souboru. Stránky budou v pořadí, v jakém jste obrázky přidali."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Jak převést video na MP3?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vyberte video (MP4, MOV, WebM) a formát MP3. Z videa se vytáhne zvuková stopa."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Je převodník zdarma a bezpečný?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ano, je zdarma a bez registrace. Soubory se převádějí přímo ve vašem prohlížeči a nikam se nenahrávají."
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
 </head>
 <body>
@@ -133,6 +212,30 @@
       </div>
     </section>
   </main>
+
+  <section class="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Časté otázky</h2>
+      <details>
+        <summary>Jak převést HEIC na JPG?</summary>
+        <p>Klikněte na „HEIC → JPG“, vyberte fotky z iPhonu (nebo je přetáhněte do okna) a stáhněte hotové JPG. Funguje to i pro víc fotek najednou.</p>
+      </details>
+      <details>
+        <summary>Jak převést PDF na JPG?</summary>
+        <p>Vyberte PDF a formát JPG nebo PNG. Každá stránka se uloží jako samostatný obrázek.</p>
+      </details>
+      <details>
+        <summary>Jak spojit obrázky do jednoho PDF?</summary>
+        <p>Vyberte více obrázků, zvolte PDF a zapněte spojení do jednoho souboru. Stránky budou v pořadí, v jakém jste obrázky přidali.</p>
+      </details>
+      <details>
+        <summary>Jak převést video na MP3?</summary>
+        <p>Vyberte video (MP4, MOV, WebM) a formát MP3. Z videa se vytáhne zvuková stopa.</p>
+      </details>
+      <details>
+        <summary>Je převodník zdarma a bezpečný?</summary>
+        <p>Ano, je zdarma a bez registrace. Soubory se převádějí přímo ve vašem prohlížeči a nikam se nenahrávají.</p>
+      </details>
+  </section>
 
   <footer class="foot">
     <p>Vytvořil <a href="https://ondrejskovajsa.cz/">Ondřej Skovajsa</a> · knihovny <a href="https://github.com/mozilla/pdf.js">pdf.js</a>, <a href="https://github.com/hoppergee/heic-to">heic-to</a> a&nbsp;<a href="https://github.com/breezystack/lamejs">lamejs</a></p>
