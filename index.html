@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Převodník souborů zdarma – HEIC na JPG, PDF na JPG, MP4 na MP3</title>
+  <meta name="description" content="Převeďte fotky z iPhonu (HEIC) na JPG, PDF na obrázky, obrázky do PDF, video na MP3, WebP na JPG, PNG na ICO nebo CSV na JSON. Zdarma, bez registrace a přímo v prohlížeči – soubory se nikam neodesílají.">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="canonical" href="https://prevodnik.ondrejskovajsa.cz/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://prevodnik.ondrejskovajsa.cz/">
+  <meta property="og:title" content="Převodník souborů">
+  <meta property="og:description" content="HEIC na JPG, PDF na JPG, JPG do PDF, MP4 na MP3 a další. Přímo v prohlížeči, soubory se nikam neodesílají.">
+  <meta property="og:locale" content="cs_CZ">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Převodník souborů",
+    "url": "https://prevodnik.ondrejskovajsa.cz/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "cs",
+    "description": "Převod souborů přímo v prohlížeči: HEIC na JPG, PDF na JPG, obrázky do PDF, video a zvuk na MP3, PNG na ICO, CSV na JSON.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CZK" },
+    "author": { "@type": "Person", "name": "Ondřej Skovajsa", "url": "https://ondrejskovajsa.cz/" }
+  }
+  </script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="https://ondrejskovajsa.cz/">← ondrejskovajsa.cz</a>
+    <h1>Převodník souborů</h1>
+    <p class="lead">Fotky z&nbsp;iPhonu na JPG, PDF na obrázky, video na MP3 a&nbsp;další. Převádí se přímo ve vašem prohlížeči, soubory se nikam neodesílají.</p>
+  </header>
+
+  <main class="wrap">
+    <nav class="chips" aria-label="Oblíbené převody">
+      <button type="button" class="chip" data-to="jpg" data-accept=".heic,.heif">HEIC → JPG</button>
+      <button type="button" class="chip" data-to="jpg" data-accept=".pdf">PDF → JPG</button>
+      <button type="button" class="chip" data-to="pdf" data-accept="image/*,.heic,.heif">JPG → PDF</button>
+      <button type="button" class="chip" data-to="mp3" data-accept="video/*,.mp4,.mov,.webm,.mkv">MP4 → MP3</button>
+      <button type="button" class="chip" data-to="jpg" data-accept=".webp,.avif">WebP → JPG</button>
+      <button type="button" class="chip" data-to="png" data-accept="image/*,.heic,.heif">JPG → PNG</button>
+      <button type="button" class="chip" data-to="ico" data-accept="image/*,.svg">PNG → ICO</button>
+      <button type="button" class="chip" data-to="mp3" data-accept="audio/*,.wav,.flac,.m4a,.ogg">WAV → MP3</button>
+      <button type="button" class="chip" data-to="txt" data-accept=".pdf">PDF → text</button>
+      <button type="button" class="chip" data-to="json" data-accept=".csv,.tsv">CSV → JSON</button>
+    </nav>
+
+    <label class="drop" id="drop">
+      <input type="file" id="pick" multiple hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4m0 0-4 4m4-4 4 4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+      <strong id="dropTitle">Přetáhněte soubory sem nebo klikněte</strong>
+      <span>Fotky, PDF, zvuk, video, CSV a&nbsp;JSON · klidně víc najednou · obrázek jde i&nbsp;vložit přes Ctrl+V</span>
+    </label>
+
+    <section class="work" id="work" hidden>
+      <div class="list" id="list"></div>
+
+      <div class="opts panel" id="opts">
+        <label data-for="jpg webp"><span class="lbl">Kvalita JPG a WebP <span class="val" id="qVal">90&nbsp;%</span></span>
+          <input type="range" id="quality" min="50" max="100" value="90">
+        </label>
+        <label data-for="pdfimg">Rozlišení stránek z&nbsp;PDF
+          <select id="dpi">
+            <option value="96">Malé – 96 DPI</option>
+            <option value="150" selected>Běžné – 150 DPI</option>
+            <option value="300">Pro tisk – 300 DPI</option>
+          </select>
+        </label>
+        <label data-for="pdf">Velikost stránky PDF
+          <select id="page">
+            <option value="a4" selected>A4 s okraji</option>
+            <option value="img">Podle obrázku</option>
+          </select>
+        </label>
+        <label class="check" data-for="pdfmerge"><input type="checkbox" id="merge" checked> Spojit obrázky do jednoho PDF</label>
+        <label data-for="mp3">Kvalita MP3
+          <select id="kbps">
+            <option value="128">128 kb/s – menší soubor</option>
+            <option value="192" selected>192 kb/s – běžná</option>
+            <option value="320">320 kb/s – nejvyšší</option>
+          </select>
+        </label>
+        <p class="opts-none">Pro vybrané převody není co nastavovat.</p>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn" id="go">Převést</button>
+        <button type="button" class="btn ghost" id="clear">Vyčistit</button>
+        <span class="status" id="status" aria-live="polite"></span>
+      </div>
+
+      <section class="results panel" id="results" hidden>
+        <div class="results-head">
+          <h2>Hotovo</h2>
+          <button type="button" class="btn" id="zipAll">Stáhnout vše (ZIP)</button>
+        </div>
+        <ul id="out"></ul>
+      </section>
+    </section>
+
+    <section class="info">
+      <h2>Jak to funguje</h2>
+      <div class="info-grid">
+        <article class="panel">
+          <h3>Soubory zůstávají u&nbsp;vás</h3>
+          <p>Převod běží přímo v&nbsp;prohlížeči na vašem počítači nebo telefonu. Nic se nenahrává na server, takže klidně převádějte i&nbsp;smlouvy, výpisy nebo osobní fotky.</p>
+        </article>
+        <article class="panel">
+          <h3>Co umí převést</h3>
+          <ul>
+            <li><b>Obrázky</b> (HEIC, JPG, PNG, WebP, AVIF, GIF, BMP, SVG) na JPG, PNG, WebP, ICO nebo PDF</li>
+            <li><b>PDF</b> na JPG nebo PNG (každá stránka zvlášť) a&nbsp;na prostý text</li>
+            <li><b>Zvuk a&nbsp;video</b> (MP4, MOV, WebM, MP3, WAV, M4A, OGG, FLAC) na MP3 nebo WAV</li>
+            <li><b>Tabulky</b> CSV na JSON a&nbsp;JSON na CSV pro Excel</li>
+          </ul>
+        </article>
+        <article class="panel">
+          <h3>Fotky z&nbsp;iPhonu</h3>
+          <p>iPhone ukládá fotky jako HEIC, které Windows ani spousta webů neotevře. Přetáhněte je sem a&nbsp;vyberte JPG. Fotka zůstane ve stejném rozlišení a&nbsp;správně otočená, údaje o&nbsp;poloze (GPS) se do výsledku nepřenesou.</p>
+        </article>
+        <article class="panel">
+          <h3>Omezení</h3>
+          <p>Video se převádí jen na zvuk (MP3, WAV). Velká videa nad zhruba 1&nbsp;GB nemusí na slabším telefonu projít, protože se celá načtou do paměti. Dokumenty Word a&nbsp;Excel převodník neumí.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Vytvořil <a href="https://ondrejskovajsa.cz/">Ondřej Skovajsa</a> · knihovny <a href="https://github.com/mozilla/pdf.js">pdf.js</a>, <a href="https://github.com/hoppergee/heic-to">heic-to</a> a&nbsp;<a href="https://github.com/breezystack/lamejs">lamejs</a></p>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="app.js?v=1"></script>
+</body>
+</html>
